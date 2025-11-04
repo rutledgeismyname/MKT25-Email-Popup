@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Popup Example</title>
+    <!-- FORM: HEAD SECTION -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- THIS SCRIPT NEEDS TO BE LOADED FIRST BEFORE wforms.js -->
+    <script type="text/javascript" data-for="FA__DOMContentLoadedEventDispatch" src="https://forms.philadelphiaeagles.com/js/FA__DOMContentLoadedEventDispatcher.js" defer></script>
+    <script type="text/javascript">
+        document.addEventListener("FA__DOMContentLoaded", function() {
+            const FORM_TIME_START = Math.floor((new Date).getTime() / 1000);
+            let formElement = document.getElementById("tfa_0");
+            if (null === formElement) {
+                formElement = document.getElementById("0");
+            }
+            let appendJsTimerElement = function() {
+                let formTimeDiff = Math.floor((new Date).getTime() / 1000) - FORM_TIME_START;
+                let cumulatedTimeElement = document.getElementById("tfa_dbCumulatedTime");
+                if (null !== cumulatedTimeElement) {
+                    let cumulatedTime = parseInt(cumulatedTimeElement.value);
+                    if (null !== cumulatedTime && cumulatedTime > 0) {
+                        formTimeDiff += cumulatedTime;
+                    }
+                }
+                let jsTimeInput = document.createElement("input");
+                jsTimeInput.setAttribute("type", "hidden");
+                jsTimeInput.setAttribute("value", formTimeDiff.toString());
+                jsTimeInput.setAttribute("name", "tfa_dbElapsedJsTime");
+                jsTimeInput.setAttribute("id", "tfa_dbElapsedJsTime");
+                jsTimeInput.setAttribute("autocomplete", "off");
+                if (null !== formElement) {
+                    formElement.appendChild(jsTimeInput);
+                }
+            };
+            if (null !== formElement) {
+                if (formElement.addEventListener) {
+                    formElement.addEventListener('submit', appendJsTimerElement, false);
+                } else if (formElement.attachEvent) {
+                    formElement.attachEvent('onsubmit', appendJsTimerElement);
+                }
+            }
+        });
+    </script>
+
+    <link href="https://forms.philadelphiaeagles.com/dist/form-builder/5.0.0/wforms-layout.css?v=1761317555" rel="stylesheet" type="text/css" />
+
+    <link href="https://forms.philadelphiaeagles.com/uploads/themes/theme-32.css" rel="stylesheet" type="text/css" />
+    <link href="https://forms.philadelphiaeagles.com/dist/form-builder/5.0.0/wforms-jsonly.css?v=1761317555" rel="alternate stylesheet" title="This stylesheet activated by javascript" type="text/css" />
+    <script type="text/javascript" src="https://forms.philadelphiaeagles.com/wForms/3.11/js/wforms.js?v=1761317555"></script>
+    <script type="text/javascript">
+        wFORMS.behaviors.prefill.skip = false;
+    </script>
+    <script type="text/javascript" src="https://forms.philadelphiaeagles.com/wForms/3.11/js/localization-en_US.js?v=1761317555"></script>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif !important;
+        }
+
+
+        /* Overlay background */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            animation: fadeInOverlay 0.3s ease;
+        }
+
+        /* Popup container */
+        .popup {
+            width: 700px;
+            max-width: 95%;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+            max-height: 750px;
+        }
+
+        /* Header image */
+        .popup img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        #submit_button {
+            width: 100%;
+            background-color: #004c54 !important;
+        }
+
+        #submit_button:hover {
+            background-color: #003339 !important;
+        }
+
+        /* Close button */
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: none;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            line-height: 34px;
+            text-align: center;
+            transition: background 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Popup content */
+        .popup-content {
+            padding: 24px;
+
+        }
+
+        .popup-content h2 {
+            margin-top: 0;
+            font-size: 1.75rem;
+            color: #111;
+        }
+
+        .popup-content p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        /* Input field */
+        .popup-content input[type="email"] {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        /* CTA button */
+        .popup-content button.cta {
+            background: #076B3B;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 28px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            width: 100%;
+        }
+
+        .popup-content button.cta:hover {
+            background: #065f34;
+        }
+
+        /* Legal text */
+        .legal {
+            font-size: 0.75rem;
+            color: #777;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .wFormContainer .wForm form {
+            padding: 0px !important;
+        }
+
+        /* Reopen Module */
+        .reopen-btn {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            background-color: #004c54;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+            display: none;
+            /* hidden until popup closed */
+            z-index: 1000;
+            transition: background 0.2s ease, opacity 0.3s ease;
+        }
+
+        .reopen-btn:hover {
+            background-color: #003339;
+            cursor: pointer;
+        }
+
+        .reopen-btn:active {
+            transform: scale(.98);
+        }
+
+
+        @media only screen and (max-width: 600px) {
+            h2 {
+                font-size: 16px !important;
+            }
+
+            p {
+                font-size: 14px !important;
+            }
+
+            .htmlSection .htmlContent {
+                font-size: 12px !important;
+            }
+
+            .popup {
+                height: auto;
+                max-height: 630px;
+            }
+
+            .popup-content p {
+                margin-bottom: 0px;
+            }
+
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInOverlay {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Overlay and popup -->
+    <div class="overlay" id="popupOverlay">
+        <div class="popup" id="popupBox">
+            <button class="close-btn" id="closePopup">&times;</button>
+            <img src="https://static.clubs.nfl.com/image/upload/f_auto/eagles/i3dkhsgkyjxxcldyl6wq.png" alt="Promo Header">
+            <div class="popup-content">
+
+                <!-- FORM: BODY SECTION -->
+                <div class="wFormContainer">
+                    <h2>Stay Connected with the Eagles</h2>
+                    <p>Sign up for the Eagles Weekly Newsletter to get the latest team news, game updates, and exclusive
+                        content delivered straight to your inbox.</p>
+                    <style type="text/css">
+                        #tfa_7,
+                        *[id^="tfa_7["] {
+                            width: 100vw !important;
+                        }
+
+                        #tfa_7-D,
+                        *[id^="tfa_7["][class~="field-container-D"] {
+                            width: auto !important;
+                        }
+
+                        #tfa_70,
+                        *[id^="tfa_70["] {
+                            width: 100vw !important;
+                        }
+
+                        #tfa_70-D,
+                        *[id^="tfa_70["][class~="field-container-D"] {
+                            width: auto !important;
+                        }
+                    </style>
+                    <div class="">
+                        <div class="wForm" id="393-WRPR" data-language="en_US" dir="ltr">
+
+                            <div class="codesection" id="code-393">
+                                <style>
+                                    .wForm #wfPgIndex-2-buttons {
+                                        display: none;
+                                        z-index: -100;
+                                    }
+                                </style>
+                                <script type="text/javascript">
+                                    //expected date format is MM/DD/YYYY
+                                    function calcAge(birthdate) {
+                                        var bDay = new Date(birthdate);
+                                        var ageDiffMs = Date.now() - bDay.getTime();
+                                        var ageDate = new Date(ageDiffMs); // miliseconds from epoch
+                                        var age = Math.abs(ageDate.getUTCFullYear() - 1970);
+
+                                        return age; //can omit return if you don't want to output the age
+                                    }
+                                </script>
+                            </div>
+                            <form method="post" action="https://forms.philadelphiaeagles.com/api_v2/workflow/processor" class="hintsBelow labelsAbove" id="393">
+                                <div id="tfa_346" class="section group">
+                                    <div id="tfa_347" class="section inline group">
+                                        <div class="oneField field-container-D    " id="tfa_7-D">
+                                            <label id="tfa_7-L" class="label preField reqMark" for="tfa_7">Email</label><br>
+                                            <div class="inputWrapper"><input aria-required="true" type="text" id="tfa_7" name="tfa_7" value="" placeholder="Email" title="Email" class="validate-email required" style="height: 50px !important;">
+                                            </div>
+                                        </div>
+
+                                        <div class="htmlSection" id="tfa_71">
+                                            <div class="htmlContent" id="tfa_71-HTML"><span style="font-size: 16px;">By
+                                                    clicking “Submit”, I agree to the&nbsp;</span><a style="box-sizing: inherit; background-color: rgb(255, 255, 255); transition-duration: 0.3s; transition-timing-function: ease; transition-property: all; outline: none;" target="_blank" href="https://www.philadelphiaeagles.com/footer/terms-conditions">Eagles’
+                                                    Terms and Conditions</a><span style="font-size: 16px;">&nbsp;and
+                                                    understand that personal information will be used as described in
+                                                    the&nbsp;</span><a style="box-sizing: inherit; background-color: rgb(255, 255, 255); transition-duration: 0.3s; transition-timing-function: ease; transition-property: all; outline: none;" target="_blank" href="https://www.philadelphiaeagles.com/footer/privacy-policy">Eagles’
+                                                    Privacy Policy</a><span style="font-size: 16px;">.<br><br>Once
+                                                    registered, you will be able to access our preference center to
+                                                    control content, offers, and more that you receive from the Eagles,
+                                                    NFL, and other member clubs.<br></span></div>
+                                        </div>
+                                        <input type="hidden" id="tfa_85" name="tfa_85" value="TRUE" class="">
+                                    </div>
+                                    <input type="hidden" id="tfa_87" name="tfa_87" value="I agree that the Philadelphia Eagles, NFL, and other member clubs may send me content, offers, and more." class="">
+                                </div>
+                                <div class="actions" id="393-A" data-contentid="submit_button"><input type="submit" data-label="Submit" class="primaryAction" id="submit_button" value="Submit" data-conditional-mode="hidden"></div>
+                                <div style="clear:both"></div>
+                                <input type="hidden" value="393" name="tfa_dbFormId" id="tfa_dbFormId"><input type="hidden" value="" name="tfa_dbResponseId" id="tfa_dbResponseId"><input type="hidden" value="53e28ee487a82ee87016d185dff0b571" name="tfa_dbControl" id="tfa_dbControl"><input type="hidden" value="" name="tfa_dbWorkflowSessionUuid" id="tfa_dbWorkflowSessionUuid"><input type="hidden" value="2" name="tfa_dbVersionId" id="tfa_dbVersionId"><input type="hidden" value="" name="tfa_switchedoff" id="tfa_switchedoff">
+                            </form>
+                        </div>
+                    </div>
+                    <div class="wFormFooter">
+                        <p class="supportInfo"><br></p>
+                    </div>
+                    <p class="supportInfo">
+                    </p>
+                </div>
+
+                <script id="analytics-collector-script" type="text/javascript" src="https://forms.philadelphiaeagles.com/dist/analytics/data-collector.e86d94bd97a6d88cf5db.js" data-customer-id="3123" data-endpoint="https://analytics.formassembly.com/v1/traces"></script>
+
+                <script src="https://forms.philadelphiaeagles.com/api_v2/sst/copy-and-paste"></script>
+            </div>
+        </div>
+    </div>
+    <!-- Reopen button (hidden by default) -->
+    <div id="newsletterReopen" class="reopen-btn">Email Newsletter <img src="https://static.clubs.nfl.com/image/upload/v1698952597/eagles/akujjmbtu1ccfbeepmjj.png" alt="Subscribe to Eagles Newsletter" title="Subscribe to Eagles Newsletter" style="padding-left: 5px; margin: 0 auto; position: relative; top: 1px; width: 22px;"></div>
+    <script>
+    const overlay = document.getElementById('popupOverlay');
+    const popup = document.getElementById('popupBox');
+    const closeBtn = document.getElementById('closePopup');
+    const enterButton = document.getElementById('enterButton');
+    const reopenBtn = document.getElementById('newsletterReopen');
+
+    const SHOW_DELAY_MS = 100; // delay before showing popup
+    const NINE_DAYS_MS = 9 * 24 * 60 * 60 * 1000; // 9 days in ms
+
+    const lastShown = localStorage.getItem('popupLastShown');
+    const now = Date.now();
+
+    // Always show the reopen button initially
+    reopenBtn.style.display = 'block';
+
+    // Function to show popup
+    function showPopup(auto = false) {
+        overlay.style.display = 'flex';
+        reopenBtn.style.display = 'none';
+        if (auto) {
+            localStorage.setItem('popupLastShown', now.toString());
+        }
+    }
+
+    // Function to close popup
+    function closePopup() {
+        overlay.style.display = 'none';
+        reopenBtn.style.display = 'block';
+    }
+
+    // Auto-show popup if not shown in last 9 days
+    if (!lastShown || now - parseInt(lastShown) > NINE_DAYS_MS) {
+        setTimeout(() => showPopup(true), SHOW_DELAY_MS);
+    }
+
+    // Close popup on X
+    closeBtn.addEventListener('click', closePopup);
+
+    // Close popup when clicking outside box
+    overlay.addEventListener('click', (e) => {
+        if (!popup.contains(e.target)) closePopup();
+    });
+
+    // Reopen popup when clicking button
+    reopenBtn.addEventListener('click', () => showPopup(false));
+
+    // Optional: Handle "Enter Now" button
+    if (enterButton) {
+        enterButton.addEventListener('click', () => {
+            const emailInput = document.querySelector('input[type="email"]');
+            if (emailInput.value.trim() === '') {
+                alert('Please enter a valid email address.');
+            } else {
+                alert('Thank you for entering!');
+                closePopup();
+            }
+        });
+    }
+</script>
+
+
+
+</body>
+
+</html>
